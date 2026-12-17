@@ -4,21 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anesthesia Room Assignment Dashboard</title>
+<title>Anesthesia Services | Room Assignment Dashboard</title>
 
 <style>
 :root {
-  --navy: #142d4e;
-  --navy-light: #203e61;
-  --blue: #2563eb;
-  --blue-light: #eff6ff;
-  --teal: #0f766e;
-  --teal-light: #ecfdf5;
-  --bg: #f3f6fa;
-  --border: #e2e8f0;
-  --text: #263449;
-  --muted: #64748b;
+  --navy: #17324f;
+  --navy-dark: #10263d;
+  --blue: #2874b9;
+  --blue-light: #edf5fc;
+  --teal: #168578;
+  --teal-light: #eaf6f3;
+  --bg: #f3f6f9;
   --white: #ffffff;
+  --border: #e1e7ee;
+  --text: #26384b;
+  --muted: #718096;
+  --danger: #b42318;
+  --shadow: 0 3px 12px rgba(20, 40, 65, 0.045);
 }
 
 * {
@@ -33,68 +35,91 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  padding: 32px 20px;
+  padding: 28px 24px 45px;
 }
 
 .container {
-  max-width: 1250px;
+  max-width: 1440px;
   margin: auto;
 }
 
 /* HEADER */
 
 .header {
-  background: linear-gradient(120deg, #142d4e, #244b70);
+  background: var(--navy-dark);
   color: white;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 30px 34px;
-  margin-bottom: 26px;
-  box-shadow: 0 5px 18px rgba(20,45,78,.12);
+  margin-bottom: 25px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  box-shadow: 0 5px 18px rgba(16, 38, 61, 0.12);
 }
 
-.header h1 {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -.5px;
-}
-
-.header p {
-  color: #d1dfed;
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 1.5;
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 19px;
 }
 
 .header-icon {
-  width: 58px;
-  height: 58px;
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.17);
   display: grid;
   place-items: center;
-  font-size: 28px;
   flex-shrink: 0;
+}
+
+.header-icon svg {
+  width: 29px;
+  height: 29px;
+  stroke: white;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.45px;
+}
+
+.header p {
+  color: #b9c9d9;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.header-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c7d9e9;
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 9px 13px;
+  border-radius: 6px;
+  white-space: nowrap;
 }
 
 /* MAIN LAYOUT */
 
 .main-grid {
   display: grid;
-  grid-template-columns: 390px 1fr;
-  gap: 24px;
+  grid-template-columns: 410px minmax(0, 1fr);
+  gap: 23px;
   align-items: start;
 }
 
 .panel {
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(15,23,42,.035);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 .panel-header {
@@ -103,7 +128,7 @@ body {
 }
 
 .panel-header h2 {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--navy);
 }
@@ -112,36 +137,88 @@ body {
   font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
+  line-height: 1.5;
 }
 
 .panel-body {
   padding: 22px;
 }
 
-/* INPUTS */
+/* SECTION LABELS */
 
-.input-labels {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 9px;
-  margin-bottom: 10px;
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 700;
+.eyebrow {
+  color: var(--blue);
   text-transform: uppercase;
-  letter-spacing: .5px;
+  letter-spacing: 1px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 6px;
 }
 
-.input-labels span:first-child {
-  visibility: hidden;
+/* ATTENDING INPUTS */
+
+.attending-config {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.field-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.attending-config input {
+  width: 100%;
+  height: 39px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 10px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  background: #fafbfd;
+  min-width: 0;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px rgba(40,116,185,.10);
+  background: white !important;
+}
+
+.room-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.room-heading span {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-weight: 800;
+}
+
+.room-heading span:not(:first-child) {
+  text-align: center;
 }
 
 .room-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 9px;
+  gap: 10px;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .room-name {
@@ -153,74 +230,65 @@ body {
 .room-row input {
   width: 100%;
   min-width: 0;
-  height: 39px;
-  border: 1px solid #d8e0e9;
-  border-radius: 7px;
+  height: 38px;
+  border: 1px solid #dce4ec;
+  border-radius: 6px;
   padding: 0 9px;
   font-size: 14px;
+  font-weight: 650;
+  text-align: center;
   color: var(--navy);
-  background: #fbfcfe;
-  transition: .2s;
-}
-
-.room-row input:focus {
-  outline: none;
-  border-color: var(--blue);
-  background: white;
-  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+  background: #fafbfd;
+  transition: border-color .15s, box-shadow .15s;
 }
 
 .room-row input::placeholder {
-  color: #a0adbd;
-  font-size: 12px;
+  color: #b0bac6;
+  font-weight: 400;
 }
 
 .input-divider {
   border-top: 1px solid var(--border);
-  margin: 18px 0;
+  margin: 20px 0;
 }
+
+.input-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+/* BUTTONS */
 
 .button {
   width: 100%;
   border: none;
-  border-radius: 8px;
-  padding: 13px 16px;
-  font-size: 14px;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: .2s;
+  transition: background .15s;
 }
 
 .calculate-btn {
   background: var(--blue);
   color: white;
-  box-shadow: 0 3px 7px rgba(37,99,235,.18);
 }
 
 .calculate-btn:hover {
-  background: #1d4ed8;
-  transform: translateY(-1px);
+  background: #205e98;
 }
 
 .reset-btn {
-  background: #f1f5f9;
-  color: #475569;
-  margin-top: 10px;
+  background: #f0f3f6;
+  color: #526174;
+  margin-top: 9px;
 }
 
 .reset-btn:hover {
-  background: #e2e8f0;
-}
-
-.error-message {
-  display: none;
-  padding: 11px;
-  border-radius: 7px;
-  background: #fef2f2;
-  color: #b91c1c;
-  font-size: 13px;
-  margin-top: 12px;
-  line-height: 1.5;
+  background: #e4eaf0;
 }
 
 /* RESULTS */
@@ -228,7 +296,8 @@ body {
 .results {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
+  min-width: 0;
 }
 
 .summary-grid {
@@ -240,59 +309,173 @@ body {
 .stat-card {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 17px;
-  box-shadow: 0 2px 8px rgba(15,23,42,.025);
+  border-radius: 9px;
+  padding: 19px;
+  box-shadow: var(--shadow);
 }
 
 .stat-label {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: .45px;
+  letter-spacing: .7px;
 }
 
 .stat-value {
-  font-size: 27px;
+  font-size: 29px;
   font-weight: 750;
   color: var(--navy);
-  margin-top: 8px;
+  margin-top: 10px;
+  letter-spacing: -.7px;
 }
 
 .stat-description {
   font-size: 11px;
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: 4px;
+}
+
+/* COMPARISON */
+
+.comparison {
+  padding: 22px 24px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.status-badge {
+  background: #f0f4f8;
+  color: #526174;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.status-badge.balanced {
+  background: #eaf6f3;
+  color: #147668;
+}
+
+.status-badge.warning {
+  background: #fff5e8;
+  color: #9a5b13;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 135px 1fr 95px;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.comparison-name {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.bar-track {
+  height: 11px;
+  background: #edf1f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.bar-blue {
+  background: var(--blue);
+}
+
+.bar-green {
+  background: var(--teal);
+}
+
+.bar-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: right;
+}
+
+.comparison-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 /* ATTENDING CARDS */
 
-.attending-card {
-  overflow: hidden;
+.attending-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
-.attending-title {
+.attending-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.attending-card-header {
+  padding: 18px 19px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
-.attending-name {
+.attending-title {
   display: flex;
   align-items: center;
   gap: 11px;
+  min-width: 0;
 }
 
 .attending-icon {
-  width: 39px;
-  height: 39px;
-  border-radius: 9px;
+  width: 37px;
+  height: 37px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .blue-icon {
@@ -305,24 +488,25 @@ body {
   color: var(--teal);
 }
 
-.attending-name h2 {
-  font-size: 17px;
+.attending-title h2 {
+  font-size: 14px;
   color: var(--navy);
+  overflow-wrap: anywhere;
 }
 
-.attending-name p {
+.attending-title p {
   font-size: 11px;
   color: var(--muted);
   margin-top: 3px;
 }
 
 .room-badge {
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 11px;
+  background: #f1f4f7;
+  color: #586779;
+  font-size: 10px;
   font-weight: 700;
-  padding: 6px 10px;
-  border-radius: 20px;
+  padding: 6px 9px;
+  border-radius: 5px;
   white-space: nowrap;
 }
 
@@ -336,7 +520,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 thead {
@@ -344,19 +528,19 @@ thead {
 }
 
 th {
-  padding: 13px 18px;
-  color: #64748b;
-  font-size: 11px;
+  padding: 12px 15px;
+  color: var(--muted);
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: .45px;
-  font-weight: 700;
+  font-weight: 800;
   border-bottom: 1px solid var(--border);
 }
 
 td {
-  padding: 13px 18px;
+  padding: 12px 15px;
   border-bottom: 1px solid #edf1f5;
-  color: #475569;
+  color: #526174;
 }
 
 td:first-child {
@@ -373,73 +557,811 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
-.total-row {
+.empty-state {
+  text-align: center !important;
+  padding: 25px 10px !important;
+  color: #98a5b4 !important;
+  font-weight: 400 !important;
+}
+
+.table-total {
   background: #f8fafc;
   font-weight: 750;
 }
 
-.total-row td {
+.table-total td {
   color: var(--navy);
   border-top: 1px solid var(--border);
 }
 
-.empty-state {
-  text-align: center !important;
-  padding: 28px 12px !important;
-  color: #94a3b8 !important;
-  font-weight: 400 !important;
-}
+/* ERROR / NOTICE */
 
-/* COMPARISON */
-
-.comparison {
-  padding: 20px 22px;
-}
-
-.comparison h3 {
-  font-size: 14px;
-  color: var(--navy);
-  margin-bottom: 17px;
-}
-
-.comparison-row {
-  display: grid;
-  grid-template-columns: 90px 1fr 45px;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 13px;
+.error-message {
+  display: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--danger);
   font-size: 12px;
+  padding: 11px 13px;
+  border-radius: 6px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.notice {
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fafc;
   color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
-.bar-track {
-  height: 9px;
-  background: #edf2f7;
-  border-radius: 10px;
-  overflow: hidden;
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: #96a1ad;
+  padding-top: 8px;
 }
 
-.bar-fill {
-  height: 100%;
-  border-radius: 10px;
-  transition: width .4s ease;
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .main-grid {
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .attending-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.bar-blue {
-  background: var(--blue);
+@media (max-width: 760px) {
+  body {
+    padding: 15px 12px 30px;
+  }
+
+  .header {
+    padding: 22px;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+
+  .header-tag {
+    display: none;
+  }
+
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-value {
+    font-size: 23px;
+  }
+
+  .comparison-row {
+    grid-template-columns: 95px 1fr 75px;
+    gap: 9px;
+  }
 }
 
-.bar-green {
-  background: #0f9f87;
+@media (max-width: 430px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .stat-value {
+    margin-top: 0;
+  }
+
+  .comparison-row {
+    grid-template-columns: 83px 1fr 70px;
+  }
 }
 
-.bar-value {
-  font-weight: 700;
-  color: var(--navy);
-  text-align: right;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 
-.status-message {
-  background: #eff6ff;
-  color: #1e40af;
-  border: 
+@media print {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  .header {
+    background: var(--navy-dark) !important;
+    print-color-adjust: exact;
+  }
+
+  .button {
+    display: none;
+  }
+
+  .panel, .stat-card, .attending-card {
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="header-content">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke-width="1.8" stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M3 21h18"/>
+          <path d="M5 21V7l8-4v18"/>
+          <path d="M19 21V11l-6-4"/>
+          <path d="M9 9v.01M9 12v.01M9 15v.01"/>
+          <path d="M16 13v.01M16 16v.01M16 19v.01"/>
+          <path d="M11 10h2M12 9v2"/>
+        </svg>
+      </div>
+
+      <div>
+        <h1>Anesthesia Services</h1>
+        <p>Operating Room Assignment &amp; Workload Dashboard</p>
+      </div>
+    </div>
+
+    <div class="header-tag">Department Operations</div>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+
+  <div class="main-grid">
+
+    <!-- LEFT: INPUT PANEL -->
+
+    <section class="panel">
+
+      <div class="panel-header">
+        <div class="eyebrow">Assignment management</div>
+        <h2>Room Assignments</h2>
+        <p>Enter the number of cases assigned to each attending in each operating room.</p>
+      </div>
+
+      <div class="panel-body">
+
+        <div class="eyebrow">Attending physicians</div>
+
+        <div class="attending-config">
+
+          <div>
+            <label class="field-label" for="attendingAName">
+              Attending 1
+            </label>
+            <input id="attendingAName"
+                   type="text"
+                   value="Attending A"
+                   maxlength="40">
+          </div>
+
+          <div>
+            <label class="field-label" for="attendingBName">
+              Attending 2
+            </label>
+            <input id="attendingBName"
+                   type="text"
+                   value="Attending B"
+                   maxlength="40">
+          </div>
+
+        </div>
+
+        <div class="input-divider"></div>
+
+        <div class="eyebrow">Operating room assignments</div>
+
+        <div class="room-heading">
+          <span>OR Room</span>
+          <span id="headingA">Attending A</span>
+          <span id="headingB">Attending B</span>
+        </div>
+
+        <div id="roomInputs"></div>
+
+        <div class="error-message"
+             id="errorMessage"
+             role="alert"
+             aria-live="polite">
+          Please enter non-negative whole numbers for all assignments.
+        </div>
+
+        <div class="input-divider"></div>
+
+        <button class="button calculate-btn"
+                id="calculateButton"
+                type="button">
+          Update Dashboard
+        </button>
+
+        <button class="button reset-btn"
+                id="resetButton"
+                type="button">
+          Reset All Assignments
+        </button>
+
+        <p class="input-note">
+          Enter whole numbers representing case assignments.
+          Blank fields are treated as zero. Changes automatically
+          update the dashboard.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- RIGHT: RESULTS -->
+
+    <main class="results">
+
+      <!-- SUMMARY STATISTICS -->
+
+      <div class="summary-grid">
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total cases</div>
+            <div class="stat-description">Combined workload</div>
+          </div>
+          <div class="stat-value" id="totalCases">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Active ORs</div>
+            <div class="stat-description">Rooms with assignments</div>
+          </div>
+          <div class="stat-value" id="activeRooms">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Workload gap</div>
+            <div class="stat-description">Difference in case count</div>
+          </div>
+          <div class="stat-value" id="workloadGap">0</div>
+        </div>
+
+      </div>
+
+
+      <!-- WORKLOAD COMPARISON -->
+
+      <section class="panel comparison">
+
+        <div class="comparison-header">
+          <div>
+            <div class="eyebrow">Workload distribution</div>
+            <h2 class="section-title">Attending Comparison</h2>
+            <p class="section-subtitle">
+              Relative distribution of assigned cases
+            </p>
+          </div>
+
+          <div class="status-badge" id="balanceStatus">
+            Awaiting assignments
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comparison-name" id="comparisonNameA">
+            Attending A
+          </div>
+
+          <div class="bar-track">
+            <div class="bar-fill bar-blue" id="barA"></div>
+          </div>
+
+          <div class="bar-value" id="valueA">
+            0 · 0%
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comparison-name" id="comparisonNameB">
+            Attending B
+          </div>
+
+          <div class="bar-track">
+            <div class="bar-fill bar-green" id="barB"></div>
+          </div>
+
+          <div class="bar-value" id="valueB">
+            0 · 0%
+          </div>
+        </div>
+
+        <div class="comparison-footer" id="comparisonFooter">
+          Enter assignments to view workload distribution.
+        </div>
+
+      </section>
+
+
+      <!-- INDIVIDUAL ATTENDING TABLES -->
+
+      <div class="attending-grid">
+
+        <!-- ATTENDING A -->
+
+        <section class="attending-card">
+
+          <div class="attending-card-header">
+
+            <div class="attending-title">
+              <div class="attending-icon blue-icon">A</div>
+
+              <div>
+                <h2 id="cardNameA">Attending A</h2>
+                <p>Room assignments</p>
+              </div>
+            </div>
+
+            <div class="room-badge" id="roomsBadgeA">
+              0 rooms
+            </div>
+
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>OR Room</th>
+                  <th>Cases</th>
+                  <th>Share</th>
+                </tr>
+              </thead>
+
+              <tbody id="tableA">
+                <tr>
+                  <td colspan="3" class="empty-state">
+                    No assignments yet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+
+        <!-- ATTENDING B -->
+
+        <section class="attending-card">
+
+          <div class="attending-card-header">
+
+            <div class="attending-title">
+              <div class="attending-icon green-icon">B</div>
+
+              <div>
+                <h2 id="cardNameB">Attending B</h2>
+                <p>Room assignments</p>
+              </div>
+            </div>
+
+            <div class="room-badge" id="roomsBadgeB">
+              0 rooms
+            </div>
+
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>OR Room</th>
+                  <th>Cases</th>
+                  <th>Share</th>
+                </tr>
+              </thead>
+
+              <tbody id="tableB">
+                <tr>
+                  <td colspan="3" class="empty-state">
+                    No assignments yet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <div class="notice">
+        <strong>Operational note:</strong>
+        This dashboard summarizes case counts only. It does not
+        account for case duration, acuity, clinical complexity,
+        supervision requirements, staffing ratios, or other
+        operational constraints. All assignments should be reviewed
+        by appropriate department leadership before implementation.
+      </div>
+
+    </main>
+  </div>
+
+  <div class="footer">
+    ANESTHESIA SERVICES &nbsp; | &nbsp; ROOM ASSIGNMENT DASHBOARD
+  </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const NUMBER_OF_ROOMS = 12;
+
+const roomInputs = document.getElementById("roomInputs");
+
+const nameA = document.getElementById("attendingAName");
+const nameB = document.getElementById("attendingBName");
+
+
+// CREATE ROOM INPUTS
+
+function createRoomInputs() {
+
+  for (let i = 1; i <= NUMBER_OF_ROOMS; i++) {
+
+    const row = document.createElement("div");
+    row.className = "room-row";
+
+    const roomLabel = document.createElement("div");
+    roomLabel.className = "room-name";
+    roomLabel.textContent = "OR " + i;
+
+    const inputA = document.createElement("input");
+    inputA.type = "number";
+    inputA.min = "0";
+    inputA.step = "1";
+    inputA.placeholder = "0";
+    inputA.inputMode = "numeric";
+    inputA.id = "room" + i + "A";
+    inputA.setAttribute("aria-label", "OR " + i + " cases for attending A");
+
+    const inputB = document.createElement("input");
+    inputB.type = "number";
+    inputB.min = "0";
+    inputB.step = "1";
+    inputB.placeholder = "0";
+    inputB.inputMode = "numeric";
+    inputB.id = "room" + i + "B";
+    inputB.setAttribute("aria-label", "OR " + i + " cases for attending B");
+
+    row.appendChild(roomLabel);
+    row.appendChild(inputA);
+    row.appendChild(inputB);
+
+    roomInputs.appendChild(row);
+
+    inputA.addEventListener("input", calculate);
+    inputB.addEventListener("input", calculate);
+  }
+
+}
+
+
+// GET AND VALIDATE INPUTS
+
+function getAssignments() {
+
+  const assignments = [];
+
+  for (let i = 1; i <= NUMBER_OF_ROOMS; i++) {
+
+    const aInput = document.getElementById("room" + i + "A");
+    const bInput = document.getElementById("room" + i + "B");
+
+    const aValue = aInput.value.trim();
+    const bValue = bInput.value.trim();
+
+    const a = aValue === "" ? 0 : Number(aValue);
+    const b = bValue === "" ? 0 : Number(bValue);
+
+    const validA = Number.isSafeInteger(a) && a >= 0;
+    const validB = Number.isSafeInteger(b) && b >= 0;
+
+    aInput.setAttribute("aria-invalid", String(!validA));
+    bInput.setAttribute("aria-invalid", String(!validB));
+
+    if (!validA || !validB) {
+      return null;
+    }
+
+    assignments.push({
+      room: i,
+      a: a,
+      b: b
+    });
+
+  }
+
+  return assignments;
+
+}
+
+
+// UPDATE ATTENDING NAMES
+
+function updateNames() {
+
+  const a = nameA.value.trim() || "Attending A";
+  const b = nameB.value.trim() || "Attending B";
+
+  document.getElementById("headingA").textContent = a;
+  document.getElementById("headingB").textContent = b;
+
+  document.getElementById("comparisonNameA").textContent = a;
+  document.getElementById("comparisonNameB").textContent = b;
+
+  document.getElementById("cardNameA").textContent = a;
+  document.getElementById("cardNameB").textContent = b;
+
+}
+
+
+// UPDATE ASSIGNMENT TABLE
+
+function updateTable(elementId, assignments, key, total) {
+
+  const table = document.getElementById(elementId);
+
+  table.innerHTML = "";
+
+  const activeAssignments = assignments.filter(
+    item => item[key] > 0
+  );
+
+  if (activeAssignments.length === 0) {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td colspan="3" class="empty-state">
+        No assignments yet
+      </td>
+    `;
+
+    table.appendChild(row);
+    return;
+  }
+
+  activeAssignments.forEach(item => {
+
+    const percentage = total > 0
+      ? (item[key] / total * 100).toFixed(1)
+      : "0.0";
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>OR ${item.room}</td>
+      <td>${item[key]}</td>
+      <td>${percentage}%</td>
+    `;
+
+    table.appendChild(row);
+
+  });
+
+  const totalRow = document.createElement("tr");
+  totalRow.className = "table-total";
+
+  totalRow.innerHTML = `
+    <td>Total</td>
+    <td>${total}</td>
+    <td>${total > 0 ? "100%" : "0%"}</td>
+  `;
+
+  table.appendChild(totalRow);
+
+}
+
+
+// UPDATE DASHBOARD
+
+function calculate() {
+
+  const assignments = getAssignments();
+  const errorMessage = document.getElementById("errorMessage");
+
+  if (!assignments) {
+
+    errorMessage.style.display = "block";
+    return;
+  }
+
+  errorMessage.style.display = "none";
+
+  updateNames();
+
+  // Calculate totals
+
+  const totalA = assignments.reduce(
+    (sum, item) => sum + item.a, 0
+  );
+
+  const totalB = assignments.reduce(
+    (sum, item) => sum + item.b, 0
+  );
+
+  const total = totalA + totalB;
+
+  const activeRooms = assignments.filter(
+    item => item.a > 0 || item.b > 0
+  ).length;
+
+  const activeRoomsA = assignments.filter(
+    item => item.a > 0
+  ).length;
+
+  const activeRoomsB = assignments.filter(
+    item => item.b > 0
+  ).length;
+
+  const gap = Math.abs(totalA - totalB);
+
+  // Update summary statistics
+
+  document.getElementById("totalCases").textContent = total;
+
+  document.getElementById("activeRooms").textContent = activeRooms;
+
+  document.getElementById("workloadGap").textContent = gap;
+
+  // Calculate workload percentages
+
+  const percentA = total > 0
+    ? (totalA / total * 100)
+    : 0;
+
+  const percentB = total > 0
+    ? (totalB / total * 100)
+    : 0;
+
+  document.getElementById("barA").style.width =
+    percentA + "%";
+
+  document.getElementById("barB").style.width =
+    percentB + "%";
+
+  document.getElementById("valueA").textContent =
+    totalA + " · " + percentA.toFixed(1) + "%";
+
+  document.getElementById("valueB").textContent =
+    totalB + " · " + percentB.toFixed(1) + "%";
+
+  // Update room badges
+
+  document.getElementById("roomsBadgeA").textContent =
+    activeRoomsA + (activeRoomsA === 1 ? " room" : " rooms");
+
+  document.getElementById("roomsBadgeB").textContent =
+    activeRoomsB + (activeRoomsB === 1 ? " room" : " rooms");
+
+  // Update comparison status
+
+  const status = document.getElementById("balanceStatus");
+  const footer = document.getElementById("comparisonFooter");
+
+  status.className = "status-badge";
+
+  if (total === 0) {
+
+    status.textContent = "Awaiting assignments";
+
+    footer.textContent =
+      "Enter assignments to view workload distribution.";
+
+  } else {
+
+    const gapPercent = gap / total * 100;
+
+    if (gapPercent <= 10) {
+
+      status.textContent = "Relatively balanced";
+      status.classList.add("balanced");
+
+    } else {
+
+      status.textContent = "Uneven distribution";
+      status.classList.add("warning");
+
+    }
+
+    footer.textContent =
+      "Difference: " + gap + " cases (" +
+      gapPercent.toFixed(1) +
+      "% of total workload). This comparison considers case counts only.";
+
+  }
+
+  // Update attending tables
+
+  updateTable("tableA", assignments, "a", totalA);
+
+  updateTable("tableB", assignments, "b", totalB);
+
+}
+
+
+// RESET
+
+function resetAssignments() {
+
+  for (let i = 1; i <= NUMBER_OF_ROOMS; i++) {
+
+    document.getElementById("room" + i + "A").value = "";
+    document.getElementById("room" + i + "B").value = "";
+
+  }
+
+  nameA.value = "Attending A";
+  nameB.value = "Attending B";
+
+  calculate();
+
+}
+
+
+// EVENT LISTENERS
+
+nameA.addEventListener("input", calculate);
+nameB.addEventListener("input", calculate);
+
+document.getElementById("calculateButton")
+  .addEventListener("click", calculate);
+
+document.getElementById("resetButton")
+  .addEventListener("click", resetAssignments);
+
+
+// INITIALIZE DASHBOARD
+
+createRoomInputs();
+calculate();
+
+</script>
+
+</body>
+</html>
