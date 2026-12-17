@@ -1,228 +1,445 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anesthesia Attending Room Assigner</title>
-  <script src="[link removed]"></script>
-</head>
-<body class="bg-gray-50 min-h-screen text-gray-800 p-6">
-  <div class="max-w-6xl mx-auto space-y-6">
-    <!-- Header -->
-    <header class="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
-      <h1 class="text-2xl font-bold text-gray-900">Anesthesia Attending Room Assigner</h1>
-      <p class="text-sm text-gray-500 mt-1">Distribute operating rooms between attendings to balance total workload and nerve block counts.</p>
-    </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anesthesia Room Assignment Dashboard</title>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Input Sidebar -->
-      <section class="bg-white shadow-sm rounded-xl p-6 border border-gray-100 space-y-4">
-        <h2 class="text-lg font-semibold border-b pb-2 text-gray-700">Room Inputs</h2>
-        <div id="room-inputs" class="space-y-3"></div>
-        <button id="runBtn" onclick="assignRooms()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition shadow-sm mt-4">
-          Calculate Assignment
-        </button>
-      </section>
+<style>
+:root {
+  --navy: #142d4e;
+  --navy-light: #203e61;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --teal: #0f766e;
+  --teal-light: #ecfdf5;
+  --bg: #f3f6fa;
+  --border: #e2e8f0;
+  --text: #263449;
+  --muted: #64748b;
+  --white: #ffffff;
+}
 
-      <!-- Results Display -->
-      <section class="lg:col-span-2 space-y-6">
-        <!-- Attending 1 -->
-        <div class="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
-          <h2 class="text-xl font-bold text-gray-800 mb-4">Attending 1</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-gray-50 text-gray-600 text-sm border-b">
-                  <th class="py-2 px-3 font-semibold">Room</th>
-                  <th class="py-2 px-3 font-semibold text-right">Cases</th>
-                  <th class="py-2 px-3 font-semibold text-right">Blocks</th>
-                </tr>
-              </thead>
-              <tbody id="attending1-body" class="divide-y divide-gray-100 text-sm">
-                <tr><td colspan="3" class="py-4 text-center text-gray-400">No data calculated yet.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        <!-- Attending 2 -->
-        <div class="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
-          <h2 class="text-xl font-bold text-gray-800 mb-4">Attending 2</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-gray-50 text-gray-600 text-sm border-b">
-                  <th class="py-2 px-3 font-semibold">Room</th>
-                  <th class="py-2 px-3 font-semibold text-right">Cases</th>
-                  <th class="py-2 px-3 font-semibold text-right">Blocks</th>
-                </tr>
-              </thead>
-              <tbody id="attending2-body" class="divide-y divide-gray-100 text-sm">
-                <tr><td colspan="3" class="py-4 text-center text-gray-400">No data calculated yet.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 32px 20px;
+}
 
-  <script>
-    const rooms = [
-      { id: "room1", label: "Room 1" },
-      { id: "room2", label: "Room 2" },
-      { id: "room3", label: "Room 3" },
-      { id: "room4", label: "Room 4" },
-      { id: "room5", label: "Room 5" },
-      { id: "room6", label: "Room 6" },
-      { id: "room7", label: "Room 7" },
-      { id: "room8", label: "Room 8" },
-      { id: "room9", label: "Room 9" },
-      { id: "room10", label: "CV" }
-    ];
+.container {
+  max-width: 1250px;
+  margin: auto;
+}
 
-    // Render Input Fields Dynamically
-    const container = document.getElementById("room-inputs");
-    rooms.forEach(r => {
-      const row = document.createElement("div");
-      row.className = "flex items-center gap-2";
-      row.innerHTML = `
-        <span class="w-20 font-medium text-sm text-gray-700">${r.label}</span>
-        <input type="number" min="0" id="${r.id}c" placeholder="Cases" class="w-full text-sm border border-gray-300 rounded-md px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-        <input type="number" min="0" id="${r.id}b" placeholder="Blocks" class="w-full text-sm border border-gray-300 rounded-md px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-      `;
-      container.appendChild(row);
-    });
+/* HEADER */
 
-    // Combination Generator Helper
-    function getCombinations(arr, k) {
-      const results = [];
-      function helper(start, combo) {
-        if (combo.length === k) {
-          results.push([...combo]);
-          return;
-        }
-        for (let i = start; i < arr.length; i++) {
-          combo.push(arr[i]);
-          helper(i + 1, combo);
-          combo.pop();
-        }
-      }
-      helper(0, []);
-      return results;
-    }
+.header {
+  background: linear-gradient(120deg, #142d4e, #244b70);
+  color: white;
+  border-radius: 14px;
+  padding: 30px 34px;
+  margin-bottom: 26px;
+  box-shadow: 0 5px 18px rgba(20,45,78,.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
-    // Main Assignment Logic
-    function assignRooms() {
-      let activeRooms = [];
-      rooms.forEach(r => {
-        const casesVal = parseInt(document.getElementById(`${r.id}c`).value) || 0;
-        const blocksVal = parseInt(document.getElementById(`${r.id}b`).value) || 0;
-        if (casesVal > 0) {
-          activeRooms.push({
-            room: r.label,
-            cases: casesVal,
-            blocks: blocksVal,
-            total: casesVal + blocksVal
-          });
-        }
-      });
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
 
-      if (activeRooms.length === 0) return;
+.header p {
+  color: #d1dfed;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
 
-      const totalWorkload = activeRooms.reduce((sum, r) => sum + r.total, 0);
-      let goal = Math.floor(totalWorkload / 2);
+.header-icon {
+  width: 58px;
+  height: 58px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
 
-      // Determine Ideal Search Pattern for Room Sizes
-      const n = activeRooms.length;
-      let idealRoomNums = [];
-      let workingNum = Math.floor(n / 2);
-      idealRoomNums.push(workingNum);
-      for (let i = 1; i < n; i++) {
-        const step = (i % 2 === 1) ? i : -i;
-        workingNum += step;
-        if (workingNum >= 1 && workingNum < n) {
-          idealRoomNums.push(workingNum);
-        }
-      }
+/* MAIN LAYOUT */
 
-      // Find Subset of Rooms Matching Target Goal
-      let matchedSubsets = [];
-      let currentGoal = goal;
-      while (matchedSubsets.length === 0 && currentGoal >= 0) {
-        for (let size of idealRoomNums) {
-          const combos = getCombinations(activeRooms, size);
-          for (let combo of combos) {
-            const sum = combo.reduce((acc, item) => acc + item.total, 0);
-            if (sum === currentGoal) {
-              matchedSubsets.push(combo);
-            }
-          }
-        }
-        if (matchedSubsets.length === 0) currentGoal--;
-      }
+.main-grid {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 24px;
+  align-items: start;
+}
 
-      // Find Best Block Balance
-      let bestAttend1 = [];
-      let bestAttend2 = [];
-      let minBlockDelta = Infinity;
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15,23,42,.035);
+}
 
-      for (let subset of matchedSubsets) {
-        const subsetIds = new Set(subset.map(r => r.room));
-        const attend1Candidate = activeRooms.filter(r => !subsetIds.has(r.room));
-        const attend2Candidate = [...subset];
+.panel-header {
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--border);
+}
 
-        const blocks1 = attend1Candidate.reduce((sum, r) => sum + r.blocks, 0);
-        const blocks2 = attend2Candidate.reduce((sum, r) => sum + r.blocks, 0);
-        const delta = Math.abs(blocks1 - blocks2);
+.panel-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
 
-        if (delta < minBlockDelta) {
-          minBlockDelta = delta;
-          bestAttend1 = attend1Candidate;
-          bestAttend2 = attend2Candidate;
-          if (delta < 2) break;
-        }
-      }
+.panel-header p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
 
-      renderTable("attending1-body", bestAttend1);
-      renderTable("attending2-body", bestAttend2);
-    }
+.panel-body {
+  padding: 22px;
+}
 
-    // Render Data Tables
-    function renderTable(targetId, data) {
-      const tbody = document.getElementById(targetId);
-      tbody.innerHTML = "";
+/* INPUTS */
 
-      if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-gray-400">No assigned rooms.</td></tr>`;
-        return;
-      }
+.input-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
 
-      let totalCases = 0;
-      let totalBlocks = 0;
+.input-labels span:first-child {
+  visibility: hidden;
+}
 
-      data.forEach(item => {
-        totalCases += item.cases;
-        totalBlocks += item.blocks;
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td class="py-2 px-3 font-medium text-gray-900">${item.room}</td>
-          <td class="py-2 px-3 text-right">${item.cases}</td>
-          <td class="py-2 px-3 text-right">${item.blocks}</td>
-        `;
-        tbody.appendChild(row);
-      });
+.room-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 10px;
+}
 
-      // Total Row
-      const totalRow = document.createElement("tr");
-      totalRow.className = "font-bold bg-gray-50 border-t border-gray-200 text-gray-900";
-      totalRow.innerHTML = `
-        <td class="py-2 px-3">Total (${data.length} Rooms)</td>
-        <td class="py-2 px-3 text-right">${totalCases}</td>
-        <td class="py-2 px-3 text-right">${totalBlocks}</td>
-      `;
-      tbody.appendChild(totalRow);
-    }
-  </script>
-</body>
-</html>
+.room-name {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--navy);
+}
+
+.room-row input {
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  border: 1px solid #d8e0e9;
+  border-radius: 7px;
+  padding: 0 9px;
+  font-size: 14px;
+  color: var(--navy);
+  background: #fbfcfe;
+  transition: .2s;
+}
+
+.room-row input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+.room-row input::placeholder {
+  color: #a0adbd;
+  font-size: 12px;
+}
+
+.input-divider {
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+.button {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.calculate-btn {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 3px 7px rgba(37,99,235,.18);
+}
+
+.calculate-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.reset-btn {
+  background: #f1f5f9;
+  color: #475569;
+  margin-top: 10px;
+}
+
+.reset-btn:hover {
+  background: #e2e8f0;
+}
+
+.error-message {
+  display: none;
+  padding: 11px;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* RESULTS */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+  box-shadow: 0 2px 8px rgba(15,23,42,.025);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .45px;
+}
+
+.stat-value {
+  font-size: 27px;
+  font-weight: 750;
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+.stat-description {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ATTENDING CARDS */
+
+.attending-card {
+  overflow: hidden;
+}
+
+.attending-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.attending-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.attending-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.blue-icon {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.green-icon {
+  background: var(--teal-light);
+  color: var(--teal);
+}
+
+.attending-name h2 {
+  font-size: 17px;
+  color: var(--navy);
+}
+
+.attending-name p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.room-badge {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* TABLE */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+thead {
+  background: #f8fafc;
+}
+
+th {
+  padding: 13px 18px;
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .45px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+}
+
+td:first-child {
+  font-weight: 650;
+  color: var(--navy);
+}
+
+th:not(:first-child),
+td:not(:first-child) {
+  text-align: right;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.total-row {
+  background: #f8fafc;
+  font-weight: 750;
+}
+
+.total-row td {
+  color: var(--navy);
+  border-top: 1px solid var(--border);
+}
+
+.empty-state {
+  text-align: center !important;
+  padding: 28px 12px !important;
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+}
+
+/* COMPARISON */
+
+.comparison {
+  padding: 20px 22px;
+}
+
+.comparison h3 {
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 17px;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 45px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.bar-track {
+  height: 9px;
+  background: #edf2f7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width .4s ease;
+}
+
+.bar-blue {
+  background: var(--blue);
+}
+
+.bar-green {
+  background: #0f9f87;
+}
+
+.bar-value {
+  font-weight: 700;
+  color: var(--navy);
+  text-align: right;
+}
+
+.status-message {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 
