@@ -1,38 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-50">
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anesthesia Attending Room Assigner</title>
-<script src="[link removed]"></script>
-  <link rel="preconnect" href="[link removed]">
-  <link rel="preconnect" href="[link removed]" crossorigin>
-  <link href="[link removed]" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anesthesia Attending Room Assigner</title>
+  <script src="[link removed]"></script>
 </head>
-<body class="h-full text-slate-800 antialiased flex flex-col">
-
-  <!-- Top Navigation Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="p-2 bg-indigo-600 rounded-lg text-white shadow-sm">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-xl font-bold text-slate-900 leading-tight">Anesthesia Room Assigner</h1>
-          <p class="text-xs text-slate-500">Automated Attending Workload Optimization</p>
-        </div>
-      </div>
-      
-      <div class="flex items-center gap-2">
-        <button onclick="resetInputs()" class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-md transition">
-          Clear Inputs
 <body class="bg-gray-50 min-h-screen text-gray-800 p-6">
   <div class="max-w-6xl mx-auto space-y-6">
     <!-- Header -->
@@ -48,290 +21,208 @@
         <div id="room-inputs" class="space-y-3"></div>
         <button id="runBtn" onclick="assignRooms()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg transition shadow-sm mt-4">
           Calculate Assignment
-</button>
-      </div>
-    </div>
-  </header>
+        </button>
+      </section>
 
-  <!-- Main Content Layout -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-
-    <!-- Metric Cards Bar -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Active ORs</p>
-        <p id="metric-rooms" class="text-2xl font-bold text-slate-900 mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Cases</p>
-        <p id="metric-cases" class="text-2xl font-bold text-slate-900 mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Blocks</p>
-        <p id="metric-blocks" class="text-2xl font-bold text-indigo-600 mt-1">0</p>
-      </div>
-      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
-        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Target / Attending</p>
-        <p id="metric-target" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- Left Sidebar: Room Entry -->
-      <section class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
-          <h2 class="font-semibold text-slate-900 text-base">Operating Rooms</h2>
-          <span class="text-xs font-medium text-slate-400">10 Rooms Available</span>
-        </div>
-
-        <div class="p-5">
-          <div class="grid grid-cols-12 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">
-            <span class="col-span-4">Room</span>
-            <span class="col-span-4 text-center">Cases</span>
-            <span class="col-span-4 text-center">Blocks</span>
-          </div>
-
-          <div id="room-inputs" class="space-y-2">
-            <!-- Dynamated via JS -->
-          </div>
-
-          <button id="runBtn" onclick="assignRooms()" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition flex items-center justify-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7hr6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-            </svg>
-            Calculate Assignments
-          </button>
-        </div>
-</section>
-
-      <!-- Right Main Panel: Attending Output -->
-      <section class="lg:col-span-7 space-y-6">
-        
-        <!-- Attending 1 Card -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-blue-50/50 to-transparent">
-            <div class="flex items-center gap-2">
-              <div class="w-3 h-3 rounded-full bg-blue-500"></div>
-              <h2 class="font-bold text-slate-900 text-lg">Attending 1</h2>
-            </div>
-            <span id="badge-att1" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">0 Rooms</span>
-          </div>
-          
       <!-- Results Display -->
       <section class="lg:col-span-2 space-y-6">
         <!-- Attending 1 -->
         <div class="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
           <h2 class="text-xl font-bold text-gray-800 mb-4">Attending 1</h2>
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-                <tr class="bg-slate-50/60 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-100">
-                  <th class="py-3 px-6">Room</th>
-                  <th class="py-3 px-6 text-right">Cases</th>
-                  <th class="py-3 px-6 text-right">Blocks</th>
-                  <th class="py-3 px-6 text-right">Total Workload</th>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
                 <tr class="bg-gray-50 text-gray-600 text-sm border-b">
                   <th class="py-2 px-3 font-semibold">Room</th>
                   <th class="py-2 px-3 font-semibold text-right">Cases</th>
                   <th class="py-2 px-3 font-semibold text-right">Blocks</th>
-</tr>
-</thead>
-              <tbody id="attending1-body" class="divide-y divide-slate-100 text-sm">
-                <tr><td colspan="4" class="py-8 text-center text-slate-400">Enter room data and click calculate.</td></tr>
+                </tr>
+              </thead>
               <tbody id="attending1-body" class="divide-y divide-gray-100 text-sm">
                 <tr><td colspan="3" class="py-4 text-center text-gray-400">No data calculated yet.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-        <!-- Attending 2 Card -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50/50 to-transparent">
-            <div class="flex items-center gap-2">
-              <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
-              <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-            </div>
-            <span id="badge-att2" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">0 Rooms</span>
+              </tbody>
+            </table>
           </div>
-          
+        </div>
+
         <!-- Attending 2 -->
         <div class="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
           <h2 class="text-xl font-bold text-gray-800 mb-4">Attending 2</h2>
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-                <tr class="bg-slate-50/60 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-100">
-                  <th class="py-3 px-6">Room</th>
-                  <th class="py-3 px-6 text-right">Cases</th>
-                  <th class="py-3 px-6 text-right">Blocks</th>
-                  <th class="py-3 px-6 text-right">Total Workload</th>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
                 <tr class="bg-gray-50 text-gray-600 text-sm border-b">
                   <th class="py-2 px-3 font-semibold">Room</th>
                   <th class="py-2 px-3 font-semibold text-right">Cases</th>
                   <th class="py-2 px-3 font-semibold text-right">Blocks</th>
-</tr>
-</thead>
-              <tbody id="attending2-body" class="divide-y divide-slate-100 text-sm">
-                <tr><td colspan="4" class="py-8 text-center text-slate-400">Enter room data and click calculate.</td></tr>
+                </tr>
+              </thead>
               <tbody id="attending2-body" class="divide-y divide-gray-100 text-sm">
                 <tr><td colspan="3" class="py-4 text-center text-gray-400">No data calculated yet.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-</section>
-</div>
-  </main>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
 
-<script>
-const rooms = [
-@@ -164,54 +81,19 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-{ id: "room10", label: "CV" }
-];
+  <script>
+    const rooms = [
+      { id: "room1", label: "Room 1" },
+      { id: "room2", label: "Room 2" },
+      { id: "room3", label: "Room 3" },
+      { id: "room4", label: "Room 4" },
+      { id: "room5", label: "Room 5" },
+      { id: "room6", label: "Room 6" },
+      { id: "room7", label: "Room 7" },
+      { id: "room8", label: "Room 8" },
+      { id: "room9", label: "Room 9" },
+      { id: "room10", label: "CV" }
+    ];
 
-    // Build Room Input UI Dynamically
     // Render Input Fields Dynamically
-const container = document.getElementById("room-inputs");
-rooms.forEach(r => {
-const row = document.createElement("div");
-      row.className = "grid grid-cols-12 items-center gap-2 p-2 rounded-lg hover:bg-slate-50 transition border border-transparent hover:border-slate-100";
+    const container = document.getElementById("room-inputs");
+    rooms.forEach(r => {
+      const row = document.createElement("div");
       row.className = "flex items-center gap-2";
-row.innerHTML = `
-        <span class="col-span-4 font-semibold text-sm text-slate-700">${r.label}</span>
-        <input type="number" min="0" id="${r.id}c" placeholder="0" oninput="updateMetrics()" class="col-span-4 text-center text-sm border border-slate-200 rounded-md py-1.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition">
-        <input type="number" min="0" id="${r.id}b" placeholder="0" oninput="updateMetrics()" class="col-span-4 text-center text-sm border border-slate-200 rounded-md py-1.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition">
+      row.innerHTML = `
         <span class="w-20 font-medium text-sm text-gray-700">${r.label}</span>
         <input type="number" min="0" id="${r.id}c" placeholder="Cases" class="w-full text-sm border border-gray-300 rounded-md px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
         <input type="number" min="0" id="${r.id}b" placeholder="Blocks" class="w-full text-sm border border-gray-300 rounded-md px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-     `;
-container.appendChild(row);
-});
+      `;
+      container.appendChild(row);
+    });
 
-    // Reset All Input Fields
-    function resetInputs() {
-      rooms.forEach(r => {
-        document.getElementById(`${r.id}c`).value = "";
-        document.getElementById(`${r.id}b`).value = "";
-      });
-      updateMetrics();
-      document.getElementById("attending1-body").innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Enter room data and click calculate.</td></tr>`;
-      document.getElementById("attending2-body").innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Enter room data and click calculate.</td></tr>`;
-      document.getElementById("badge-att1").innerText = "0 Rooms";
-      document.getElementById("badge-att2").innerText = "0 Rooms";
+    // Combination Generator Helper
+    function getCombinations(arr, k) {
+      const results = [];
+      function helper(start, combo) {
+        if (combo.length === k) {
+          results.push([...combo]);
+          return;
+        }
+        for (let i = start; i < arr.length; i++) {
+          combo.push(arr[i]);
+          helper(i + 1, combo);
+          combo.pop();
+        }
+      }
+      helper(0, []);
+      return results;
     }
 
-    // Live Metrics Display Updates
-    function updateMetrics() {
-      let activeCount = 0;
-      let totalCases = 0;
-      let totalBlocks = 0;
-
+    // Main Assignment Logic
+    function assignRooms() {
+      let activeRooms = [];
       rooms.forEach(r => {
         const casesVal = parseInt(document.getElementById(`${r.id}c`).value) || 0;
         const blocksVal = parseInt(document.getElementById(`${r.id}b`).value) || 0;
         if (casesVal > 0) {
-          activeCount++;
-          totalCases += casesVal;
-          totalBlocks += blocksVal;
+          activeRooms.push({
+            room: r.label,
+            cases: casesVal,
+            blocks: blocksVal,
+            total: casesVal + blocksVal
+          });
         }
       });
 
-      document.getElementById("metric-rooms").innerText = activeCount;
-      document.getElementById("metric-cases").innerText = totalCases;
-      document.getElementById("metric-blocks").innerText = totalBlocks;
-      document.getElementById("metric-target").innerText = Math.floor((totalCases + totalBlocks) / 2);
-    }
+      if (activeRooms.length === 0) return;
 
-// Combination Generator Helper
-function getCombinations(arr, k) {
-const results = [];
-@@ -230,7 +112,7 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-return results;
-}
-
-    // Optimization Calculation Logic
-    // Main Assignment Logic
-function assignRooms() {
-let activeRooms = [];
-rooms.forEach(r => {
-@@ -251,6 +133,7 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-const totalWorkload = activeRooms.reduce((sum, r) => sum + r.total, 0);
-let goal = Math.floor(totalWorkload / 2);
+      const totalWorkload = activeRooms.reduce((sum, r) => sum + r.total, 0);
+      let goal = Math.floor(totalWorkload / 2);
 
       // Determine Ideal Search Pattern for Room Sizes
-const n = activeRooms.length;
-let idealRoomNums = [];
-let workingNum = Math.floor(n / 2);
-@@ -263,6 +146,7 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-}
-}
+      const n = activeRooms.length;
+      let idealRoomNums = [];
+      let workingNum = Math.floor(n / 2);
+      idealRoomNums.push(workingNum);
+      for (let i = 1; i < n; i++) {
+        const step = (i % 2 === 1) ? i : -i;
+        workingNum += step;
+        if (workingNum >= 1 && workingNum < n) {
+          idealRoomNums.push(workingNum);
+        }
+      }
 
       // Find Subset of Rooms Matching Target Goal
-let matchedSubsets = [];
-let currentGoal = goal;
-while (matchedSubsets.length === 0 && currentGoal >= 0) {
-@@ -278,6 +162,7 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-if (matchedSubsets.length === 0) currentGoal--;
-}
+      let matchedSubsets = [];
+      let currentGoal = goal;
+      while (matchedSubsets.length === 0 && currentGoal >= 0) {
+        for (let size of idealRoomNums) {
+          const combos = getCombinations(activeRooms, size);
+          for (let combo of combos) {
+            const sum = combo.reduce((acc, item) => acc + item.total, 0);
+            if (sum === currentGoal) {
+              matchedSubsets.push(combo);
+            }
+          }
+        }
+        if (matchedSubsets.length === 0) currentGoal--;
+      }
 
       // Find Best Block Balance
-let bestAttend1 = [];
-let bestAttend2 = [];
-let minBlockDelta = Infinity;
-@@ -301,18 +186,15 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
+      let bestAttend1 = [];
+      let bestAttend2 = [];
+      let minBlockDelta = Infinity;
 
-renderTable("attending1-body", bestAttend1);
-renderTable("attending2-body", bestAttend2);
+      for (let subset of matchedSubsets) {
+        const subsetIds = new Set(subset.map(r => r.room));
+        const attend1Candidate = activeRooms.filter(r => !subsetIds.has(r.room));
+        const attend2Candidate = [...subset];
 
-      document.getElementById("badge-att1").innerText = `${bestAttend1.length} Rooms`;
-      document.getElementById("badge-att2").innerText = `${bestAttend2.length} Rooms`;
-}
+        const blocks1 = attend1Candidate.reduce((sum, r) => sum + r.blocks, 0);
+        const blocks2 = attend2Candidate.reduce((sum, r) => sum + r.blocks, 0);
+        const delta = Math.abs(blocks1 - blocks2);
 
-    // Render Formatted Output Tables
+        if (delta < minBlockDelta) {
+          minBlockDelta = delta;
+          bestAttend1 = attend1Candidate;
+          bestAttend2 = attend2Candidate;
+          if (delta < 2) break;
+        }
+      }
+
+      renderTable("attending1-body", bestAttend1);
+      renderTable("attending2-body", bestAttend2);
+    }
+
     // Render Data Tables
-function renderTable(targetId, data) {
-const tbody = document.getElementById(targetId);
-tbody.innerHTML = "";
+    function renderTable(targetId, data) {
+      const tbody = document.getElementById(targetId);
+      tbody.innerHTML = "";
 
-if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No rooms assigned to this attending.</td></tr>`;
+      if (data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-gray-400">No assigned rooms.</td></tr>`;
-return;
-}
+        return;
+      }
 
-@@ -323,23 +205,21 @@ <h2 class="font-bold text-slate-900 text-lg">Attending 2</h2>
-totalCases += item.cases;
-totalBlocks += item.blocks;
-const row = document.createElement("tr");
-        row.className = "hover:bg-slate-50/50 transition";
-row.innerHTML = `
-          <td class="py-3 px-6 font-semibold text-slate-900">${item.room}</td>
-          <td class="py-3 px-6 text-right text-slate-700">${item.cases}</td>
-          <td class="py-3 px-6 text-right"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${item.blocks > 0 ? 'bg-indigo-50 text-indigo-700' : 'text-slate-400'}">${item.blocks}</span></td>
-          <td class="py-3 px-6 text-right font-medium text-slate-800">${item.total}</td>
+      let totalCases = 0;
+      let totalBlocks = 0;
+
+      data.forEach(item => {
+        totalCases += item.cases;
+        totalBlocks += item.blocks;
+        const row = document.createElement("tr");
+        row.innerHTML = `
           <td class="py-2 px-3 font-medium text-gray-900">${item.room}</td>
           <td class="py-2 px-3 text-right">${item.cases}</td>
           <td class="py-2 px-3 text-right">${item.blocks}</td>
-       `;
-tbody.appendChild(row);
-});
+        `;
+        tbody.appendChild(row);
+      });
 
       // Total Row
-const totalRow = document.createElement("tr");
-      totalRow.className = "font-bold bg-slate-50 text-slate-900 border-t border-slate-200";
+      const totalRow = document.createElement("tr");
       totalRow.className = "font-bold bg-gray-50 border-t border-gray-200 text-gray-900";
-totalRow.innerHTML = `
-        <td class="py-3 px-6">Total</td>
-        <td class="py-3 px-6 text-right">${totalCases}</td>
-        <td class="py-3 px-6 text-right text-indigo-600">${totalBlocks}</td>
-        <td class="py-3 px-6 text-right text-indigo-900">${totalCases + totalBlocks}</td>
+      totalRow.innerHTML = `
         <td class="py-2 px-3">Total (${data.length} Rooms)</td>
         <td class="py-2 px-3 text-right">${totalCases}</td>
         <td class="py-2 px-3 text-right">${totalBlocks}</td>
-     `;
-tbody.appendChild(totalRow);
-}
+      `;
+      tbody.appendChild(totalRow);
+    }
+  </script>
+</body>
+</html>
